@@ -1,5 +1,7 @@
-// functions/api/curriculo.js
-export async function onRequest(context) {
+// src/pages/api/curriculo.ts
+export const prerender = false;
+
+export async function GET() {
   const curriculo = {
     nome: "João G.",
     cargo: "CloudOps & Cloud Architect",
@@ -17,14 +19,7 @@ export async function onRequest(context) {
       cloud: ["AWS", "GCP", "Azure"],
       devops: ["Docker", "Kubernetes", "Terraform", "GitHub Actions"],
       observabilidade: ["Prometheus", "Grafana"]
-    },
-    projetos: [
-      {
-        nome: "Migração para EKS",
-        resumo: "Containerização e orquestração com redução de 40% no custo.",
-        link: "/projetos/migracao-eks"
-      }
-    ]
+    }
   };
 
   return new Response(JSON.stringify(curriculo), {
