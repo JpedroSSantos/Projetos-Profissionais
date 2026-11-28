@@ -3,10 +3,13 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare'; // <-- Importação do adapter adicionada
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://example.com', // Você pode mudar isso para o seu domínio depois
+	output: 'server',             // <-- Adicionado para permitir a API
+	adapter: cloudflare(),        // <-- Adicionado para rodar na Cloudflare
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{

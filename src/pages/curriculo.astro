@@ -1,0 +1,77 @@
+---
+// src/pages/curriculo.astro
+export const prerender = false; // Mantém essa página dinâmica
+
+// Aqui nós buscamos os dados da nossa própria API
+const response = await fetch('https://projetos-profissionais.whitehatkaliboot.workers.dev/api/curriculo');
+const perfil = await response.json();
+---
+
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Currículo - {perfil.nome}</title>
+	</head>
+	<body>
+		<main>
+			<header>
+				<h1>{perfil.nome}</h1>
+				<h2>{perfil.cargo}</h2>
+				<p>{perfil.resumo}</p>
+			</header>
+
+			<section>
+				<h3>Experiência Profissional</h3>
+				<ul>
+					{perfil.experiencias.map((exp) => (
+						<li>
+							<strong>{exp.cargo}</strong> na {exp.empresa} <em>({exp.periodo})</em>
+							<p>{exp.descricao}</p>
+							<p>Tecnologias: {exp.tecnologias.join(', ')}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section>
+				<h3>Habilidades (Skills)</h3>
+				<div>
+					<h4>Cloud</h4>
+					<p>{perfil.skills.cloud.join(' • ')}</p>
+					
+					<h4>DevOps</h4>
+					<p>{perfil.skills.devops.join(' • ')}</p>
+					
+					<h4>Observabilidade</h4>
+					<p>{perfil.skills.observabilidade.join(' • ')}</p>
+				</div>
+			</section>
+		</main>
+	</body>
+</html>
+
+<style>
+	/* Um CSS básico para ficar apresentável */
+	body {
+		font-family: system-ui, -apple-system, sans-serif;
+		background-color: #f4f4f5;
+		color: #18181b;
+		margin: 0;
+		padding: 2rem;
+	}
+	main {
+		max-width: 800px;
+		margin: 0 auto;
+		background: white;
+		padding: 3rem;
+		border-radius: 12px;
+		box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+	}
+	h1 { margin-bottom: 0.2rem; color: #2563eb; }
+	h2 { margin-top: 0; color: #52525b; font-weight: normal; }
+	h3 { border-bottom: 2px solid #e4e4e7; padding-bottom: 0.5rem; margin-top: 2rem; }
+	h4 { margin-bottom: 0.2rem; color: #3f3f46; }
+	ul { padding-left: 1.5rem; }
+	li { margin-bottom: 1.5rem; }
+</style>
