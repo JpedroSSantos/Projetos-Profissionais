@@ -1,0 +1,123 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Portfólio profissional de CloudOps e Arquitetura Cloud.',
+} = Astro.props;
+
+// Substitua pelo seu nome profissional e pelos links dos seus perfis.
+const nome = 'Seu Nome';
+const perfis = [
+  { label: 'GitHub', href: 'https://github.com/SEU-USUARIO' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/SEU-PERFIL/' },
+];
+
+const navegacao = [
+  { label: 'Início', href: '/' },
+  { label: 'Currículo', href: '/curriculo' },
+  { label: 'Projetos', href: '/projetos' },
+];
+
+const caminho = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const ano = new Date().getUTCFullYear();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080d17" />
+    <title>{title} | {nome}</title>
+  </head>
+
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#conteudo"
+      class="sr-only rounded-md bg-accent px-4 py-2 font-semibold text-canvas
+             focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+    >
+      Pular para o conteúdo
+    </a>
+
+    <header class="border-b border-line bg-canvas">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row
+               sm:items-center sm:justify-between sm:px-6 lg:px-8"
+      >
+        <a href="/" class="w-fit rounded-sm font-semibold tracking-tight hover:text-accent">
+          {nome}
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <ul class="flex flex-wrap gap-1">
+            {
+              navegacao.map(({ label, href }) => {
+                const paginaAtual = caminho === href;
+                const naSecao = href !== '/' && caminho.startsWith(`${href}/`);
+
+                return (
+                  <li>
+                    <a
+                      href={href}
+                      aria-current={paginaAtual ? 'page' : naSecao ? 'location' : undefined}
+                      class:list={[
+                        'inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors',
+                        paginaAtual || naSecao
+                          ? 'bg-panel text-accent'
+                          : 'text-muted hover:bg-panel hover:text-ink',
+                      ]}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main
+      id="conteudo"
+      tabindex="-1"
+      class="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-16 lg:px-8"
+    >
+      <slot />
+    </main>
+
+    <footer class="border-t border-line">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-muted
+               sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
+      >
+        <p>© {ano} {nome}</p>
+
+        <nav aria-label="Perfis profissionais">
+          <ul class="flex flex-wrap gap-x-5">
+            {
+              perfis.map(({ label, href }) => (
+                <li>
+                  <a
+                    href={href}
+                    class="inline-flex min-h-11 items-center rounded-sm hover:text-accent"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
