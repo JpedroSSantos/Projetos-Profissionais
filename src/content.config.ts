@@ -17,4 +17,14 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const projetos = defineCollection({
+  loader: glob({ base: './src/content/projetos', pattern: '**/*.md' }),
+  schema: z.object({
+    nome: z.string(),
+    resumo: z.string(),
+    tecnologias: z.array(z.string()),
+    ordem: z.number().int(),
+  }),
+});
+
+export const collections = { blog, projetos };

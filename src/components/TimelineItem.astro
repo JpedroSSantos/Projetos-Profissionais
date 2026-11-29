@@ -1,0 +1,23 @@
+---
+import Badge from './Badge.astro';
+import type { perfil } from '../data/perfil';
+
+type Props = (typeof perfil.experiencias)[number];
+
+const { empresa, cargo, periodo, descricao, tecnologias } = Astro.props;
+---
+
+<li class="relative pl-6">
+  <span aria-hidden="true" class="absolute top-6 -left-1.5 size-3 rounded-full bg-accent ring-4 ring-canvas"></span>
+  <article class="rounded-xl border border-line bg-panel p-5 sm:p-6">
+    <p class="text-sm font-medium text-accent">{periodo}</p>
+    <h3 class="mt-2 text-xl font-semibold">{cargo}</h3>
+    <p class="mt-1 text-muted">{empresa}</p>
+    <p class="mt-4 leading-relaxed">{descricao}</p>
+    {tecnologias.length > 0 && (
+      <ul aria-label="Tecnologias" class="mt-4 flex flex-wrap gap-2">
+        {tecnologias.map((tecnologia) => <li><Badge label={tecnologia} /></li>)}
+      </ul>
+    )}
+  </article>
+</li>

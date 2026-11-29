@@ -1,31 +1,21 @@
-// src/pages/api/curriculo.ts
+import { perfil } from '../../data/perfil';
+import { listarProjetos } from '../../data/projetos';
+
 export const prerender = false;
 
-export async function GET() {
-  const curriculo = {
-    nome: "João G.",
-    cargo: "CloudOps & Cloud Architect",
-    resumo: "Profissional focado em automação de infraestrutura, arquitetura em cloud e confiabilidade de sistemas.",
-    experiencias: [
-      {
-        empresa: "Empresa Exemplo",
-        periodo: "2024 - Presente",
-        cargo: "Cloud Architect",
-        descricao: "Desenho e implementação de arquiteturas em AWS com foco em escalabilidade e custo.",
-        tecnologias: ["AWS", "Terraform", "Kubernetes"]
-      }
-    ],
-    skills: {
-      cloud: ["AWS", "GCP", "Azure"],
-      devops: ["Docker", "Kubernetes", "Terraform", "GitHub Actions"],
-      observabilidade: ["Prometheus", "Grafana"]
-    }
-  };
+async function carregarCurriculo() {
+  const projetos = (await listarProjetos()).map(({ id, data }) => ({
+    slug: id,
+    nome: data.nome,
+    resumo: data.resumo,
+    tecnologias: data.tecnologias,
+  }));
 
-  return new Response(JSON.stringify(curriculo), {
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "public, max-age=300"
-    }
+  return { ...perfil, projetos };
+}
+
+export async function GET() {
+  return Response.json(await carregarCurriculo(), {
+    headers: { 'Cache-Control': 'public, max-age=300' },
   });
 }

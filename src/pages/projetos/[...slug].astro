@@ -1,0 +1,40 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Badge from '../../components/Badge.astro';
+import { listarProjetos } from '../../data/projetos';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return (await listarProjetos()).map((projeto) => ({
+    params: { slug: projeto.id },
+    props: { projeto },
+  }));
+}
+
+interface Props {
+  projeto: CollectionEntry<'projetos'>;
+}
+
+const { projeto } = Astro.props;
+const { nome, resumo, tecnologias } = projeto.data;
+const { Content } = await render(projeto);
+---
+
+<Layout title={nome} description={resumo}>
+  <article class="max-w-3xl">
+    <a href="/projetos" class="inline-flex min-h-11 items-center text-accent hover:underline">
+      Voltar aos projetos
+    </a>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{nome}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">{resumo}</p>
+    <ul aria-label="Tecnologias" class="mt-5 flex flex-wrap gap-2">
+      {tecnologias.map((tecnologia) => <li><Badge label={tecnologia} /></li>)}
+    </ul>
+    <div class="mt-8 border-t border-line pt-2 leading-relaxed text-muted
+                [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink [&_p]:mt-2">
+      <Content />
+    </div>
+  </article>
+</Layout>

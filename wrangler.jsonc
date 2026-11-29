@@ -5,5 +5,11 @@
       "binding": "SESSION",
       "id": "d18b251c8bfd4a26aa6a252b6fd26345"
     }
+  ],
+  "services": [
+    {
+      "binding": "CURRICULO_API",
+      "service": "projetos-profissionais"
+    }
   ]
 }
