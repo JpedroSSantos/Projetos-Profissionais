@@ -4,7 +4,7 @@ import CardProjeto from '../components/CardProjeto.astro';
 import { perfil } from '../data/perfil';
 import { listarProjetos } from '../data/projetos';
 
-const projetos = (await listarProjetos()).slice(0, 2);
+const projetos = (await listarProjetos()).slice(0, 3);
 ---
 
 <Layout title="Início">
@@ -54,7 +54,7 @@ const projetos = (await listarProjetos()).slice(0, 2);
       <a class="action-link" href="/projetos/">Todos os projetos <span aria-hidden="true">→</span></a>
     </div>
 
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {projetos.map((projeto) => <CardProjeto projeto={projeto} heading="h3" />)}
     </div>
   </section>
