@@ -41,9 +41,6 @@ Depois, abra no navegador o endereço exibido no terminal.
 
 Concentrar e apresentar os trabalhos de forma organizada, facilitando a consulta ao portfólio profissional.
 
-## Créditos
-
-Projeto iniciado a partir do template Astro Blog, inspirado no tema [Bear Blog](https://github.com/HermanMartinus/bearblog/).
 
 ## Autor
 
