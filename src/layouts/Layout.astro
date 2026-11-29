@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { perfil } from '../data/perfil';
 
 interface Props {
   title: string;
@@ -8,14 +9,13 @@ interface Props {
 
 const {
   title,
-  description = 'Portfólio profissional de CloudOps e Arquitetura Cloud.',
+  description = perfil.resumo,
 } = Astro.props;
 
-// Substitua pelo seu nome profissional e pelos links dos seus perfis.
-const nome = 'Seu Nome';
+const { nome } = perfil;
 const perfis = [
-  { label: 'GitHub', href: 'https://github.com/SEU-USUARIO' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/SEU-PERFIL/' },
+  { label: 'GitHub', href: perfil.github },
+  { label: 'LinkedIn', href: perfil.linkedin },
 ];
 
 const navegacao = [

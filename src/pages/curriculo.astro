@@ -1,77 +1,104 @@
 ---
-import { GET as getCurriculo } from './api/curriculo';
+import { env } from 'cloudflare:workers';
+import Layout from '../layouts/Layout.astro';
+import Badge from '../components/Badge.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+import { perfil as dadosLocais, rotulosSkills } from '../data/perfil';
 
 export const prerender = false;
 
-const response = await getCurriculo();
-const perfil = await response.json();
+const secoes = [
+  { id: 'experiencia', titulo: 'Experiência' },
+  { id: 'competencias', titulo: 'Competências' },
+  { id: 'formacao', titulo: 'Formação' },
+  { id: 'certificacoes', titulo: 'Certificações e cursos' },
+];
+
+const categorias = Object.keys(rotulosSkills) as (keyof typeof rotulosSkills)[];
+const { CURRICULO_API } = env as {
+  CURRICULO_API?: { fetch(request: Request): Promise<Response> };
+};
+
+let perfil = dadosLocais;
+if (CURRICULO_API) {
+  try {
+    const request = new Request(new URL('/api/curriculo', Astro.url));
+    const response = await CURRICULO_API.fetch(request);
+    if (!response.ok) {
+      throw new Error(`A API do currículo respondeu com HTTP ${response.status}`);
+    }
+    perfil = (await response.json()) as typeof dadosLocais;
+  } catch (error) {
+    console.error('[curriculo] Falha na API interna', error);
+  }
+}
 ---
 
-<html lang="pt-BR">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>Currículo - {perfil.nome}</title>
-	</head>
-	<body>
-		<main>
-			<header>
-				<h1>{perfil.nome}</h1>
-				<h2>{perfil.cargo}</h2>
-				<p>{perfil.resumo}</p>
-			</header>
+<Layout title="Currículo" description={perfil.resumo}>
+  <div class="mx-auto max-w-4xl">
+    <header class="border-b border-line pb-8">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">{perfil.nome}</h1>
+      <p class="mt-3 text-xl font-medium text-accent">{perfil.cargo}</p>
+      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{perfil.resumo}</p>
+      <nav aria-label="Seções do currículo" class="mt-5 flex flex-wrap gap-x-4">
+        {secoes.map(({ id, titulo }) => (
+          <a href={`#${id}`} class="inline-flex min-h-11 items-center text-accent hover:underline">{titulo}</a>
+        ))}
+      </nav>
+    </header>
 
-			<section>
-				<h3>Experiência Profissional</h3>
-				<ul>
-					{perfil.experiencias.map((exp) => (
-						<li>
-							<strong>{exp.cargo}</strong> na {exp.empresa} <em>({exp.periodo})</em>
-							<p>{exp.descricao}</p>
-							<p>Tecnologias: {exp.tecnologias.join(', ')}</p>
-						</li>
-					))}
-				</ul>
-			</section>
+    <section id="experiencia" class="mt-10 scroll-mt-6">
+      <h2 class="text-2xl font-semibold">Experiência profissional</h2>
+      <ol role="list" class="mt-5 space-y-4 border-l border-line">
+        {perfil.experiencias.map((experiencia) => <TimelineItem {...experiencia} />)}
+      </ol>
+    </section>
 
-			<section>
-				<h3>Habilidades (Skills)</h3>
-				<div>
-					<h4>Cloud</h4>
-					<p>{perfil.skills.cloud.join(' • ')}</p>
-					
-					<h4>DevOps</h4>
-					<p>{perfil.skills.devops.join(' • ')}</p>
-					
-					<h4>Observabilidade</h4>
-					<p>{perfil.skills.observabilidade.join(' • ')}</p>
-				</div>
-			</section>
-		</main>
-	</body>
-</html>
+    <section id="competencias" class="mt-10 scroll-mt-6">
+      <h2 class="text-2xl font-semibold">Competências</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {categorias.map((categoria) => (
+          <article class="rounded-xl border border-line bg-panel p-5">
+            <h3 class="font-semibold">{rotulosSkills[categoria]}</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {perfil.skills[categoria].map((skill) => <li><Badge label={skill} /></li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
 
-<style>
-	/* Um CSS básico para ficar apresentável */
-	body {
-		font-family: system-ui, -apple-system, sans-serif;
-		background-color: #f4f4f5;
-		color: #18181b;
-		margin: 0;
-		padding: 2rem;
-	}
-	main {
-		max-width: 800px;
-		margin: 0 auto;
-		background: white;
-		padding: 3rem;
-		border-radius: 12px;
-		box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-	}
-	h1 { margin-bottom: 0.2rem; color: #2563eb; }
-	h2 { margin-top: 0; color: #52525b; font-weight: normal; }
-	h3 { border-bottom: 2px solid #e4e4e7; padding-bottom: 0.5rem; margin-top: 2rem; }
-	h4 { margin-bottom: 0.2rem; color: #3f3f46; }
-	ul { padding-left: 1.5rem; }
-	li { margin-bottom: 1.5rem; }
-</style>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <section id="formacao" class="scroll-mt-6 rounded-xl border border-line bg-panel p-5">
+        <h2 class="text-2xl font-semibold">Formação</h2>
+        <ul class="mt-3 divide-y divide-line">
+          {perfil.formacao.map(({ curso, instituicao, periodo }) => (
+            <li class="py-3">
+              <h3 class="font-semibold">{curso}</h3>
+              <p class="mt-1 text-sm text-muted">{instituicao} · {periodo}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="certificacoes" class="scroll-mt-6 rounded-xl border border-line bg-panel p-5">
+        <h2 class="text-2xl font-semibold">Certificações e cursos</h2>
+        <ul class="mt-3 divide-y divide-line">
+          {perfil.certificacoesECursos.map(({ nome, instituicao }) => (
+            <li class="py-3">
+              <h3 class="font-semibold">{nome}</h3>
+              <p class="mt-1 text-sm text-muted">{instituicao}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <section class="mt-10">
+      <h2 class="text-2xl font-semibold">Idiomas</h2>
+      <ul class="mt-3 text-muted">
+        {perfil.idiomas.map(({ idioma, nivel }) => <li>{idioma} · {nivel}</li>)}
+      </ul>
+    </section>
+  </div>
+</Layout>

@@ -1,27 +1,48 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CardProjeto from '../components/CardProjeto.astro';
+import { perfil } from '../data/perfil';
+import { listarProjetos } from '../data/projetos';
+
+const projetos = (await listarProjetos()).slice(0, 2);
 ---
 
-<Layout
-  title="Início"
-  description="Conheça minha experiência e meus projetos em operações e arquitetura cloud."
->
-  <section class="max-w-3xl">
-    <!-- Ajuste o cargo e a descrição para refletir sua atuação. -->
-    <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">
-      CloudOps e Arquitetura Cloud
-    </h1>
+<Layout title="Início">
+  <section class="grid gap-8 border-b border-line pb-10 lg:grid-cols-[1fr_17rem] lg:items-end">
+    <div>
+      <h1 class="max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">{perfil.nome}</h1>
+      <p class="mt-4 text-lg font-medium text-accent sm:text-xl">{perfil.cargo}</p>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{perfil.resumo}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/curriculo" class="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-semibold text-canvas hover:bg-cyan-200">
+          Ver currículo
+        </a>
+        <a href="/projetos" class="inline-flex min-h-11 items-center rounded-lg border border-line px-4 font-medium hover:border-accent hover:text-accent">
+          Ver projetos
+        </a>
+      </div>
+    </div>
 
-    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-      Automação de infraestrutura, observabilidade e operação de ambientes em nuvem.
-    </p>
+    <dl class="divide-y divide-line rounded-xl border border-line bg-panel px-5">
+      <div class="flex items-baseline gap-3 py-4">
+        <dt class="order-2 text-sm text-muted">usuários atendidos</dt>
+        <dd class="text-xl font-semibold text-accent">1.200</dd>
+      </div>
+      <div class="flex items-baseline gap-3 py-4">
+        <dt class="order-2 text-sm text-muted">processos digitalizados</dt>
+        <dd class="text-xl font-semibold text-accent">3.000+</dd>
+      </div>
+      <div class="flex items-baseline gap-3 py-4">
+        <dt class="order-2 text-sm text-muted">ramais migrados</dt>
+        <dd class="text-xl font-semibold text-accent">160</dd>
+      </div>
+    </dl>
+  </section>
 
-    <a
-      href="/curriculo"
-      class="mt-8 inline-flex min-h-11 items-center rounded-lg bg-accent
-             px-4 font-semibold text-canvas hover:bg-cyan-200"
-    >
-      Ver currículo
-    </a>
+  <section class="mt-10" aria-labelledby="projetos-destaque">
+    <h2 id="projetos-destaque" class="text-2xl font-semibold">Projetos em destaque</h2>
+    <div class="mt-5 grid gap-5 md:grid-cols-2">
+      {projetos.map((projeto) => <CardProjeto projeto={projeto} heading="h3" />)}
+    </div>
   </section>
 </Layout>

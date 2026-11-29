@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Badge from './Badge.astro';
+
+interface Props {
+  projeto: CollectionEntry<'projetos'>;
+  heading?: 'h2' | 'h3';
+}
+
+const { projeto, heading: Heading = 'h2' } = Astro.props;
+const { nome, resumo, tecnologias } = projeto.data;
+---
+
+<article class="flex h-full flex-col rounded-xl border border-line bg-panel p-6">
+  <Heading class="text-xl font-semibold">{nome}</Heading>
+  <p class="mt-3 flex-1 leading-relaxed text-muted">{resumo}</p>
+  <ul aria-label="Tecnologias" class="mt-5 flex flex-wrap gap-2">
+    {tecnologias.map((tecnologia) => <li><Badge label={tecnologia} /></li>)}
+  </ul>
+  <a
+    href={`/projetos/${projeto.id}/`}
+    aria-label={`Ver detalhes de ${nome}`}
+    class="mt-5 inline-flex min-h-11 w-fit items-center rounded-md border border-line px-3 font-medium text-accent hover:border-accent"
+  >
+    Ver detalhes
+  </a>
+</article>
