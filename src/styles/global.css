@@ -34,12 +34,6 @@
     line-height: 0.99;
   }
 
-  .portfolio-hero-shade {
-    background:
-      linear-gradient(90deg, rgb(7 11 19 / 96%) 3%, rgb(7 11 19 / 84%) 35%, rgb(7 11 19 / 12%) 100%),
-      linear-gradient(0deg, #080d17 1%, transparent 65%);
-  }
-
   .metric-number {
     @apply text-3xl font-semibold tracking-tight text-ink sm:text-4xl;
     font-variant-numeric: tabular-nums;
@@ -73,11 +67,4 @@
     @apply transition-colors hover:border-accent/60 focus-within:border-accent;
   }
 
-  @media (max-width: 639px) {
-    .portfolio-hero-shade {
-      background:
-        linear-gradient(90deg, rgb(7 11 19 / 88%), rgb(7 11 19 / 68%)),
-        linear-gradient(0deg, #080d17 0%, transparent 65%);
-    }
-  }
 }

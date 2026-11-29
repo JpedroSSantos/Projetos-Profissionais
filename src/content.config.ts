@@ -25,6 +25,7 @@ const projetos = defineCollection({
     tecnologias: z.array(z.string()),
     ordem: z.number().int(),
     imagem: z.string().startsWith('/portfolio/').optional(),
+    diagramaAlt: z.string().optional(),
     resultado: z.string().optional(),
   }),
 });

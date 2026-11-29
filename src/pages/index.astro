@@ -4,48 +4,61 @@ import CardProjeto from '../components/CardProjeto.astro';
 import { perfil } from '../data/perfil';
 import { listarProjetos } from '../data/projetos';
 
-const projetos = (await listarProjetos()).slice(0, 3);
+const todosProjetos = await listarProjetos();
+const projetos = todosProjetos.slice(0, 3);
+const arquitetura = todosProjetos.find(({ id }) => id === 'escola-tech-aws')?.data;
 ---
 
 <Layout title="Início">
-  <section class="portfolio-hero relative isolate -mx-4 -mt-10 overflow-hidden border-b border-line bg-panel px-4 pt-20 pb-10 sm:-mx-6 sm:-mt-16 sm:px-6 sm:pt-20 lg:-mx-8 lg:px-8 lg:pt-24">
-    <img
-      src="/portfolio/data-center.webp"
-      alt=""
-      fetchpriority="high"
-      class="portfolio-hero-image absolute inset-0 -z-20 size-full object-cover object-[65%_center]"
-    />
-    <div aria-hidden="true" class="portfolio-hero-shade absolute inset-0 -z-10"></div>
+  <section class="-mx-4 -mt-10 border-b border-line bg-panel px-6 py-12 sm:-mx-6 sm:-mt-16 sm:px-10 sm:py-16 lg:-mx-8 lg:px-10">
+    <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+      <div>
+        <p class="mb-5 text-sm font-semibold tracking-wide text-accent">{perfil.nome}</p>
+        <h1 class="display-title max-w-[15ch] text-[clamp(2.25rem,6vw,4.25rem)]">
+          Infraestrutura para operações críticas
+        </h1>
+        <p class="mt-6 max-w-md text-base leading-relaxed text-ink sm:text-lg">
+          Atuo com sistemas, infraestrutura e suporte N2 no Exército Brasileiro. Minha formação em Cloud Computing e DevOps complementa essa experiência.
+        </p>
 
-    <div class="px-2 sm:px-6 lg:px-10">
-      <p class="mb-5 text-sm font-semibold tracking-wide text-accent">{perfil.nome}</p>
-      <h1 class="display-title max-w-[15ch] text-[clamp(2.25rem,10vw,6rem)]">
-        Infraestrutura para operações críticas
-      </h1>
-      <p class="mt-6 max-w-md text-base leading-relaxed text-ink sm:text-lg">
-        Atuo com sistemas, infraestrutura e suporte N2 no Exército Brasileiro. Minha formação em Cloud Computing e DevOps complementa essa experiência.
-      </p>
-
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="#projetos" class="action-primary">Explorar projetos <span aria-hidden="true">↓</span></a>
-        <a href="/curriculo" class="action-secondary">Ver currículo <span aria-hidden="true">→</span></a>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#projetos" class="action-primary">Explorar projetos <span aria-hidden="true">↓</span></a>
+          <a href="/curriculo" class="action-secondary">Ver currículo <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-
-      <dl class="mt-12 grid max-w-3xl gap-x-6 gap-y-4 border-t border-line pt-6 sm:mt-16 sm:grid-cols-3">
-        <div>
-          <dt class="text-sm text-muted">Usuários atendidos</dt>
-          <dd class="metric-number mt-1">1.200</dd>
-        </div>
-        <div>
-          <dt class="text-sm text-muted">Processos digitalizados</dt>
-          <dd class="metric-number mt-1">3.000+</dd>
-        </div>
-        <div>
-          <dt class="text-sm text-muted">Ramais migrados para VoIP</dt>
-          <dd class="metric-number mt-1">160</dd>
-        </div>
-      </dl>
+      {arquitetura?.imagem && (
+        <figure class="overflow-hidden rounded-xl border border-line bg-canvas">
+          <a href={arquitetura.imagem} aria-label="Abrir diagrama da Escola Tech em tamanho original" class="block">
+            <img
+              src={arquitetura.imagem}
+              alt={arquitetura.diagramaAlt ?? ''}
+              width="1536"
+              height="1024"
+              fetchpriority="high"
+              class="h-auto w-full"
+            />
+          </a>
+          <figcaption class="px-4 py-3 text-sm text-muted">
+            Arquitetura AWS da Escola Tech
+          </figcaption>
+        </figure>
+      )}
     </div>
+
+    <dl class="mt-10 grid gap-x-6 gap-y-4 border-t border-line pt-6 sm:grid-cols-3">
+      <div>
+        <dt class="text-sm text-muted">Usuários atendidos</dt>
+        <dd class="metric-number mt-1">1.200</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-muted">Processos digitalizados</dt>
+        <dd class="metric-number mt-1">3.000+</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-muted">Ramais migrados para VoIP</dt>
+        <dd class="metric-number mt-1">160</dd>
+      </div>
+    </dl>
   </section>
 
   <section id="projetos" class="scroll-mt-6 pt-12 sm:pt-16" aria-labelledby="projetos-destaque">
