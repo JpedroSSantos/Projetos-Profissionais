@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { projeto } = Astro.props;
-const { nome, resumo, tecnologias } = projeto.data;
+const { nome, resumo, tecnologias, imagem, resultado } = projeto.data;
 const { Content } = await render(projeto);
 ---
 
@@ -27,11 +27,20 @@ const { Content } = await render(projeto);
     <a href="/projetos" class="inline-flex min-h-11 items-center text-accent hover:underline">
       Voltar aos projetos
     </a>
-    <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{nome}</h1>
+    <h1 class="display-title mt-4 text-4xl sm:text-6xl">{nome}</h1>
     <p class="mt-4 text-lg leading-relaxed text-muted">{resumo}</p>
     <ul aria-label="Tecnologias" class="mt-5 flex flex-wrap gap-2">
       {tecnologias.map((tecnologia) => <li><Badge label={tecnologia} /></li>)}
     </ul>
+    {imagem && (
+      <figure class="mt-8 overflow-hidden rounded-xl border border-line bg-panel">
+        <img src={imagem} alt="" decoding="async" class="aspect-[16/9] w-full object-cover" />
+        <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-5 py-4">
+          {resultado && <span class="font-semibold text-accent">{resultado}</span>}
+          <span class="text-sm text-muted">Imagem ilustrativa</span>
+        </figcaption>
+      </figure>
+    )}
     <div class="mt-8 border-t border-line pt-2 leading-relaxed text-muted
                 [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink [&_p]:mt-2">
       <Content />

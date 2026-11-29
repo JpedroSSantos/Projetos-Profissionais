@@ -8,20 +8,36 @@ interface Props {
 }
 
 const { projeto, heading: Heading = 'h2' } = Astro.props;
-const { nome, resumo, tecnologias } = projeto.data;
+const { nome, resumo, tecnologias, imagem, resultado } = projeto.data;
+const url = `/projetos/${projeto.id}/`;
 ---
 
-<article class="flex h-full flex-col rounded-xl border border-line bg-panel p-6">
-  <Heading class="text-xl font-semibold">{nome}</Heading>
-  <p class="mt-3 flex-1 leading-relaxed text-muted">{resumo}</p>
-  <ul aria-label="Tecnologias" class="mt-5 flex flex-wrap gap-2">
-    {tecnologias.map((tecnologia) => <li><Badge label={tecnologia} /></li>)}
-  </ul>
-  <a
-    href={`/projetos/${projeto.id}/`}
-    aria-label={`Ver detalhes de ${nome}`}
-    class="mt-5 inline-flex min-h-11 w-fit items-center rounded-md border border-line px-3 font-medium text-accent hover:border-accent"
-  >
-    Ver detalhes
-  </a>
+<article class="project-card group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel">
+  {imagem && (
+    <div class="relative aspect-[16/9] overflow-hidden border-b border-line">
+      <img
+        src={imagem}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
+      />
+      {resultado && (
+        <p class="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-sm bg-canvas/95 px-3 py-2 text-sm font-semibold text-accent">
+          {resultado}
+        </p>
+      )}
+    </div>
+  )}
+
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <Heading class="text-2xl font-semibold tracking-tight">{nome}</Heading>
+    <p class="mt-3 flex-1 leading-relaxed text-muted">{resumo}</p>
+    <ul aria-label="Tecnologias" class="mt-5 flex flex-wrap gap-2">
+      {tecnologias.map((tecnologia) => <li><Badge label={tecnologia} /></li>)}
+    </ul>
+    <a href={url} aria-label={`Ver detalhes de ${nome}`} class="action-link mt-5 after:absolute after:inset-0">
+      Ver detalhes <span aria-hidden="true">→</span>
+    </a>
+  </div>
 </article>

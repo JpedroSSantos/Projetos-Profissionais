@@ -2,6 +2,8 @@
 nome: "Modernização da telefonia — PABX para VoIP"
 resumo: "Planejamento e migração de 160 ramais de uma central analógica para VoIP, cerca de 53% do total."
 tecnologias: ["PABX", "VoIP", "Telefonia corporativa"]
+imagem: "/portfolio/telefonia.webp"
+resultado: "160 ramais migrados"
 ordem: 2
 ---
 

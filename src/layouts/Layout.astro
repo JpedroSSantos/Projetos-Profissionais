@@ -21,7 +21,7 @@ const perfis = [
 const navegacao = [
   { label: 'Início', href: '/' },
   { label: 'Currículo', href: '/curriculo' },
-  { label: 'Projetos', href: '/projetos' },
+  { label: 'Projetos', href: '/projetos/' },
 ];
 
 const caminho = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -60,8 +60,9 @@ const ano = new Date().getUTCFullYear();
           <ul class="flex flex-wrap gap-1">
             {
               navegacao.map(({ label, href }) => {
-                const paginaAtual = caminho === href;
-                const naSecao = href !== '/' && caminho.startsWith(`${href}/`);
+                const destino = href.replace(/\/+$/, '') || '/';
+                const paginaAtual = caminho === destino;
+                const naSecao = destino !== '/' && caminho.startsWith(`${destino}/`);
 
                 return (
                   <li>
