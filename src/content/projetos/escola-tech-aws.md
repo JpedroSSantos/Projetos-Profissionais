@@ -2,7 +2,8 @@
 nome: "Escola Tech — Modernização da infraestrutura na AWS"
 resumo: "Estudo de arquitetura para sustentar picos de matrícula com aplicação em duas zonas de disponibilidade, escala automática e controle do custo inicial."
 tecnologias: ["Amazon VPC", "Route 53", "CloudFront", "Amazon S3", "Application Load Balancer", "Amazon EC2", "EC2 Auto Scaling", "Amazon RDS"]
-imagem: "/portfolio/data-center.webp"
+imagem: "/portfolio/escola-tech-arquitetura.webp"
+diagramaAlt: "Diagrama da Escola Tech: Route 53 e CloudFront distribuem conteúdo entre S3 privado e ALB, com EC2 em duas zonas e RDS Single-AZ."
 resultado: "Aplicação em 2 zonas · escala de 2 a 4 instâncias"
 ordem: 0
 ---

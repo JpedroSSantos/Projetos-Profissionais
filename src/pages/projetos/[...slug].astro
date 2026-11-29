@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { projeto } = Astro.props;
-const { nome, resumo, tecnologias, imagem, resultado } = projeto.data;
+const { nome, resumo, tecnologias, imagem, diagramaAlt, resultado } = projeto.data;
 const { Content } = await render(projeto);
 ---
 
@@ -34,10 +34,16 @@ const { Content } = await render(projeto);
     </ul>
     {imagem && (
       <figure class="mt-8 overflow-hidden rounded-xl border border-line bg-panel">
-        <img src={imagem} alt="" decoding="async" class="aspect-[16/9] w-full object-cover" />
+        {diagramaAlt ? (
+          <a href={imagem} aria-label="Abrir diagrama em tamanho original" class="block">
+            <img src={imagem} alt={diagramaAlt} decoding="async" class="h-auto w-full" />
+          </a>
+        ) : (
+          <img src={imagem} alt="" decoding="async" class="aspect-[16/9] w-full object-cover" />
+        )}
         <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-5 py-4">
           {resultado && <span class="font-semibold text-accent">{resultado}</span>}
-          <span class="text-sm text-muted">Imagem ilustrativa</span>
+          <span class="text-sm text-muted">{diagramaAlt ? 'Diagrama da arquitetura · clique para ampliar' : 'Imagem ilustrativa'}</span>
         </figcaption>
       </figure>
     )}
