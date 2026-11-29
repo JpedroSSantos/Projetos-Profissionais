@@ -2,6 +2,8 @@
 nome: "Digitalização de processos — e-Pessoal / TCU"
 resumo: "Migração de mais de 3.000 processos previdenciários físicos para a plataforma e-Pessoal do Tribunal de Contas da União."
 tecnologias: ["e-Pessoal", "Digitalização", "Gestão documental"]
+imagem: "/portfolio/digitalizacao.webp"
+resultado: "Mais de 3.000 processos digitalizados"
 ordem: 1
 ---
 

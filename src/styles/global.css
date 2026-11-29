@@ -26,3 +26,58 @@
     @apply outline-2 outline-offset-4 outline-accent;
   }
 }
+
+@layer components {
+  .display-title {
+    font-weight: 750;
+    letter-spacing: -0.055em;
+    line-height: 0.99;
+  }
+
+  .portfolio-hero-shade {
+    background:
+      linear-gradient(90deg, rgb(7 11 19 / 96%) 3%, rgb(7 11 19 / 84%) 35%, rgb(7 11 19 / 12%) 100%),
+      linear-gradient(0deg, #080d17 1%, transparent 65%);
+  }
+
+  .metric-number {
+    @apply text-3xl font-semibold tracking-tight text-ink sm:text-4xl;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .action-primary,
+  .action-secondary,
+  .action-link {
+    @apply inline-flex min-h-11 w-fit items-center gap-3 font-semibold;
+  }
+
+  .action-primary,
+  .action-secondary {
+    @apply rounded-md border px-4 transition-colors;
+  }
+
+  .action-primary {
+    @apply border-accent bg-accent text-canvas hover:bg-ink;
+  }
+
+  .action-secondary {
+    @apply border-line bg-canvas/80 text-ink hover:border-accent hover:text-accent;
+  }
+
+  .action-link {
+    @apply text-accent hover:underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .project-card {
+    @apply transition-colors hover:border-accent/60 focus-within:border-accent;
+  }
+
+  @media (max-width: 639px) {
+    .portfolio-hero-shade {
+      background:
+        linear-gradient(90deg, rgb(7 11 19 / 88%), rgb(7 11 19 / 68%)),
+        linear-gradient(0deg, #080d17 0%, transparent 65%);
+    }
+  }
+}
